@@ -1,0 +1,82 @@
+#macro-bars-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.macro-bar {
+  position: absolute;
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #444;
+  border-radius: 6px;
+  pointer-events: auto;
+}
+
+.macro-bar.locked {
+  padding: 4px;
+}
+
+.macro-bar-handle {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 4px 4px 0 0;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: #ccc;
+}
+
+.macro-bar-handle .drag-grip {
+  margin-right: auto;
+  cursor: grab;
+}
+
+.macro-bar-handle i {
+  cursor: pointer;
+}
+
+.macro-bar-handle i:hover {
+  color: #fff;
+}
+
+.macro-bar-grid {
+  display: grid;
+  gap: 4px;
+  grid-auto-rows: 36px;
+}
+
+.macro-bar-slot {
+  width: 36px;
+  height: 36px;
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid #555;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.macro-bar-slot:hover {
+  border-color: #f0f0e0;
+}
+
+.macro-bar-slot img {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border: none;
+  pointer-events: none;
+}

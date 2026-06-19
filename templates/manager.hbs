@@ -1,0 +1,37 @@
+<div class="macro-bars-manager-body">
+  <p class="hint">Each bar mirrors one hotbar page (1-5). Drag macros onto the floating bars in-game to assign them &mdash; this dialog only controls layout.</p>
+
+  <table style="width: 100%; text-align: left;">
+    <thead>
+      <tr>
+        <th>Page</th>
+        <th>Rows</th>
+        <th>Cols</th>
+        <th>Locked</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each bars as |bar|}}
+      <tr data-bar-id="{{bar.id}}">
+        <td>
+          <select name="bars.{{bar.id}}.page">
+            {{#each ../pages as |n|}}
+            <option value="{{n}}" {{#if (eq n bar.page)}}selected{{/if}}>{{n}}</option>
+            {{/each}}
+          </select>
+        </td>
+        <td><input type="number" name="bars.{{bar.id}}.rows" value="{{bar.rows}}" min="1" max="10" style="width: 4em;" /></td>
+        <td><input type="number" name="bars.{{bar.id}}.cols" value="{{bar.cols}}" min="1" max="10" style="width: 4em;" /></td>
+        <td><input type="checkbox" name="bars.{{bar.id}}.locked" {{#if bar.locked}}checked{{/if}} /></td>
+        <td><a data-action="deleteBar"><i class="fas fa-trash"></i></a></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <footer class="form-footer" style="margin-top: 1em; display: flex; gap: 0.5em;">
+    <button type="button" data-action="addBar"><i class="fas fa-plus"></i> Add Bar</button>
+    <button type="submit"><i class="fas fa-save"></i> Save</button>
+  </footer>
+</div>
